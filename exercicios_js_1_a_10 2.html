@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercícios JavaScript 1 a 10 — Interativo</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f4f4; padding:20px; }
+    h1 { text-align:center; }
+    .exercicio { background:#fff; padding:15px; margin-bottom:15px; border-radius:6px; }
+    button { margin-top:5px; }
+    .console { background:#000; color:#0f0; padding:10px; min-height:120px; font-family:monospace; }
+  </style>
+</head>
+<body>
+
+<h1>Exercícios JavaScript 1 a 10 — Interativo</h1>
+
+<button onclick="limparConsole()">Limpar console</button>
+
+<div class="console" id="console"></div>
+
+<script>
+function log(msg){document.getElementById("console").innerHTML+=msg+"<br>";}
+function limparConsole(){document.getElementById("console").innerHTML="";}
+
+function positivoNegativo(){
+ let n=Number(document.getElementById("n1").value);
+ if(n>0)log("Positivo"); else if(n<0)log("Negativo"); else log("Zero");
+}
+function maioridade(){
+ let idade=Number(document.getElementById("idade").value);
+ log(idade>=18?"Maior de idade":"Menor de idade");
+}
+function parOuImpar(){
+ let n=Number(document.getElementById("n2").value);
+ log(n%2===0?"Par":"Ímpar");
+}
+function comparar(){
+ let a=Number(document.getElementById("a").value);
+ let b=Number(document.getElementById("b").value);
+ if(a>b)log("Primeiro é maior");
+ else if(b>a)log("Segundo é maior");
+ else log("São iguais");
+}
+function classificarNota(){
+ let n=Number(document.getElementById("nota").value);
+ if(n>=7)log("Aprovado");
+ else if(n>=5)log("Recuperação");
+ else log("Reprovado");
+}
+function calcularIMC(){
+ let p=Number(document.getElementById("peso").value);
+ let a=Number(document.getElementById("altura").value);
+ let imc=(p/(a*a)).toFixed(2);
+ log("IMC: "+imc);
+}
+function calculadora(){
+ let a=Number(document.getElementById("ca").value);
+ let b=Number(document.getElementById("cb").value);
+ let op=document.getElementById("op").value;
+ let r;
+ switch(op){
+  case "+": r=a+b; break;
+  case "-": r=a-b; break;
+  case "*": r=a*b; break;
+  case "/": r=b!==0?a/b:"Erro"; break;
+ }
+ log("Resultado: "+r);
+}
+function diaSemana(){
+ let d=Number(document.getElementById("dia").value);
+ let dias=["","Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+ log(d>=1&&d<=7?dias[d]:"Número inválido");
+}
+function multiplo(){
+ let x=Number(document.getElementById("x").value);
+ let y=Number(document.getElementById("y").value);
+ log(x%y===0?"É múltiplo":"Não é múltiplo");
+}
+function login(){
+ let u=document.getElementById("user").value;
+ let s=document.getElementById("senha").value;
+ log(u==="admin"&&s==="1234"?"Login correto":"Login inválido");
+}
+</script>
+
+<div class="exercicio">
+<h3>1. Positivo / Negativo / Zero</h3>
+<input id="n1" type="number">
+<button onclick="positivoNegativo()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>2. Verificar maioridade</h3>
+<input id="idade" type="number">
+<button onclick="maioridade()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>3. Par ou ímpar</h3>
+<input id="n2" type="number">
+<button onclick="parOuImpar()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>4. Comparar dois números</h3>
+<input id="a" type="number">
+<input id="b" type="number">
+<button onclick="comparar()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>5. Classificação de nota</h3>
+<input id="nota" type="number">
+<button onclick="classificarNota()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>6. Calculadora de IMC</h3>
+<input id="peso" placeholder="Peso (kg)">
+<input id="altura" placeholder="Altura (m)">
+<button onclick="calcularIMC()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>7. Calculadora (switch)</h3>
+<input id="ca">
+<input id="cb">
+<select id="op">
+<option>+</option><option>-</option><option>*</option><option>/</option>
+</select>
+<button onclick="calculadora()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>8. Dia da semana (1–7)</h3>
+<input id="dia">
+<button onclick="diaSemana()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>9. Verificar múltiplo</h3>
+<input id="x">
+<input id="y">
+<button onclick="multiplo()">Executar</button>
+</div>
+
+<div class="exercicio">
+<h3>10. Sistema de login simples</h3>
+<input id="user" placeholder="Usuário">
+<input id="senha" placeholder="Senha">
+<button onclick="login()">Executar</button>
+</div>
+
+</body>
+</html>
